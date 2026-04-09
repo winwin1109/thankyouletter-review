@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>實用文寫作特訓：感謝信寫作特訓班 | Winnie老師的職業中文教室</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg-color: #f8fafc;
+            --text-main: #334155;
+            
+            /* Highlighting Colors */
+            --hl-intro: #dbeafe; 
+            --hl-praise: #fef08a; 
+            --hl-detail: #dcfce3; 
+            --hl-ending: #fce7f3; 
+        }
+
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 0; overflow-x: hidden; }
+        
+        /* Navigation */
+        .navbar { background-color: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; overflow-x: auto; white-space: nowrap;}
+        .nav-brand { font-size: 1.2rem; font-weight: 900; margin-right: 20px; color: #fbbf24; }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-btn { background: rgba(255,255,255,0.1); border: 2px solid transparent; color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s; font-family: inherit;}
+        .nav-btn:hover { background: rgba(255,255,255,0.2); }
+        .nav-btn.active { background: var(--secondary); border-color: white; box-shadow: 0 0 10px rgba(59,130,246,0.5); }
+
+        /* Pages */
+        .page { display: none; padding: 30px 20px; max-width: 1200px; margin: 0 auto; animation: fadeIn 0.4s ease-out; position: relative;}
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2.page-title { color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;}
+
+        /* --- Score Board & Stars --- */
+        .score-board { background: #fff; border: 3px solid var(--accent); border-radius: 12px; padding: 10px 20px; font-weight: bold; font-size: 1.1rem; color: #92400e; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; display: inline-block; }
+        .score-val { color: #dc2626; font-size: 1.3rem; }
+        
+        .completion-star { position: absolute; top: 10px; right: 20px; font-size: 4rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; display: none; z-index: 100;}
+        @keyframes popIn { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+        /* --- Welcome Page Styles --- */
+        .welcome-box { max-width: 500px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 5px solid #93c5fd; text-align: center; }
+        .welcome-title { color: var(--primary); font-size: 2rem; margin-top: 0; margin-bottom: 15px; }
+        .name-input { width: 80%; padding: 15px; font-size: 1.2rem; border: 3px solid #cbd5e1; border-radius: 12px; margin-bottom: 25px; text-align: center; transition: 0.3s; font-family: inherit;}
+        .name-input:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 10px rgba(59,130,246,0.3); }
+        .start-btn { background: var(--accent); color: white; border: none; padding: 15px 40px; font-size: 1.3rem; font-weight: bold; border-radius: 30px; cursor: pointer; box-shadow: 0 6px 0 #b45309; transition: 0.1s; font-family: inherit;}
+        .start-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #b45309; }
+
+        /* --- Page 1: Structure Matching --- */
+        .p1-container { display: flex; gap: 20px; flex-wrap: wrap; }
+        .p1-pills { flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 2px dashed #cbd5e1; align-self: flex-start;}
+        .p1-structure { flex: 2; min-width: 300px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 15px;}
+        
+        .pill { display: inline-block; background: var(--secondary); color: white; padding: 10px 20px; border-radius: 30px; font-weight: bold; margin: 5px; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .pill:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .pill.selected { background: var(--accent); transform: scale(1.05); border: 2px solid #b45309; }
+        .pill.used { opacity: 0; pointer-events: none; }
+
+        .slot-row { display: flex; justify-content: flex-start; align-items: center; }
+        .slot-row.right { justify-content: flex-end; }
+        .slot-row.center { justify-content: center; }
+        .slot { background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 8px; min-width: 200px; height: 50px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #64748b; cursor: pointer; transition: 0.3s; position: relative; }
+        .slot:hover { border-color: var(--secondary); background: #e0f2fe; }
+        .slot.filled { background: #dcfce3; border: 2px solid #16a34a; color: #166534; cursor: default; }
+        .slot.error { animation: shake 0.4s; border-color: #ef4444; background: #fee2e2; }
+
+        /* --- Page 2 & 3: Sample Analysis --- */
+        .legend-box { background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05); font-weight: bold; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .color-box { width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+        
+        .letter-paper { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); font-size: 1.15rem; line-height: 2.2; max-width: 800px; margin: 0 auto; font-family: 'PMingLiU', 'MingLiU', serif; border: 1px solid #e2e8f0; }
+        
+        .hl-intro { background-color: var(--hl-intro); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #93c5fd; }
+        .hl-praise { background-color: var(--hl-praise); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #fde047; }
+        .hl-detail { background-color: var(--hl-detail); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #86efac; }
+        .hl-ending { background-color: var(--hl-ending); padding: 2px 0; border-radius: 4px; box-shadow: 0 2px 0 #f9a8d4; }
+        
+        /* Strategy Analysis (Blue - Hover) */
+        .strategy { position: relative; color: #0369a1; font-weight: bold; cursor: pointer; border-bottom: 3px solid #38bdf8; display: inline; transition: 0.2s; z-index: 5;}
+        .strategy:hover { background-color: #e0f2fe; }
+        .strategy .st-tooltip { visibility: hidden; width: 250px; background-color: #0284c7; color: #fff; text-align: left; border-radius: 8px; padding: 12px; position: absolute; z-index: 10; bottom: 125%; left: 50%; transform: translateX(-50%); font-size: 0.95rem; font-weight: normal; font-family: 'Noto Sans TC', sans-serif; opacity: 0; transition: opacity 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); line-height: 1.6;}
+        .strategy .st-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #0284c7 transparent transparent transparent; }
+        .strategy:hover .st-tooltip { visibility: visible; opacity: 1; }
+
+        /* Interactive Vocabulary (Red - Click) */
+        .vocab { color: #b91c1c; font-weight: bold; position: relative; border-bottom: 2px dotted #b91c1c; }
+        .red-dot { font-size: 0.6rem; cursor: pointer; vertical-align: super; margin-left: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: 0.2s;}
+        .red-dot:hover { transform: scale(1.3); }
+        .v-tooltip { display: none; width: 220px; background-color: #1e293b; color: #fff; text-align: left; border-radius: 8px; padding: 12px; position: absolute; z-index: 1000; bottom: 140%; left: 50%; transform: translateX(-50%); font-size: 0.95rem; font-weight: normal; font-family: 'Noto Sans TC', sans-serif; box-shadow: 0 8px 20px rgba(0,0,0,0.4); line-height: 1.6; border: 2px solid #f87171;}
+        .v-tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border-width: 6px; border-style: solid; border-color: #f87171 transparent transparent transparent; }
+        .v-tooltip.show { display: block; animation: fadeIn 0.2s; }
+
+        /* --- Page 4: Memorizable Template --- */
+        .template-grid { display: flex; flex-direction: column; gap: 15px; max-width: 900px; margin: 0 auto; }
+        .t-row { background: white; border: 2px solid #cbd5e1; border-radius: 10px; overflow: hidden; position: relative;}
+        .t-header { background: #f1f5f9; padding: 12px 20px; font-weight: bold; color: var(--primary); display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; flex-wrap: wrap; gap: 10px;}
+        .t-content { padding: 20px; font-size: 1.1rem; line-height: 1.8; }
+        .t-blank { display: inline-block; border-bottom: 2px solid var(--accent); color: var(--accent); font-weight: bold; padding: 0 10px; min-width: 60px; text-align: center; background: #fffbeb; }
+        
+        .self-improve-btn { background: #f59e0b; color: #fff; border: none; padding: 5px 15px; border-radius: 15px; font-size: 0.9rem; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 5px;}
+        .self-improve-btn:hover { background: #d97706; transform: scale(1.05); }
+
+        /* Modal Styles */
+        #improve-modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); z-index: 2000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .modal-box { background: #fff; width: 90%; max-width: 800px; max-height: 85vh; border-radius: 15px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 15px 50px rgba(0,0,0,0.3); border: 3px solid #f59e0b; }
+        .modal-header { background: #fdf8f5; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; flex-shrink: 0; }
+        .modal-title { color: #b45309; font-size: 1.3rem; font-weight: 900; margin: 0; }
+        .modal-close { background: #ef4444; color: #fff; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; flex-shrink: 0; }
+        .modal-content { padding: 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
+        .improve-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+        .improve-item:hover { border-color: #3b82f6; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .improve-phrase { padding: 15px; font-weight: bold; color: #1e3a8a; display: flex; justify-content: space-between; align-items: center; line-height: 1.5; }
+        .improve-phrase::after { content: '▼'; font-size: 0.8em; color: #94a3b8; margin-left: 10px; }
+        .improve-example { padding: 0 15px 15px 15px; color: #065f46; display: none; font-size: 1rem; border-top: 1px dashed #e2e8f0; margin-top: 5px; padding-top: 10px; line-height: 1.6;}
+        .improve-item.open .improve-example { display: block; animation: fadeIn 0.3s; }
+        .improve-item.open .improve-phrase::after { content: '▲'; }
+
+        /* --- Page 5: Japanese Style Claw Machine (UFO Catcher) --- */
+        .arcade-cabinet { max-width: 900px; margin: 0 auto; background: #fdf2f8; border-radius: 30px 30px 15px 15px; padding: 20px; border: 8px solid #f9a8d4; box-shadow: 0 15px 35px rgba(244, 114, 182, 0.3); color: #333; text-align: center; position: relative;}
+        .arcade-header { font-family: 'Press Start 2P', cursive, sans-serif; color: #ec4899; font-size: 2rem; font-weight: 900; text-shadow: 2px 2px 0 #fbcfe8, 4px 4px 0 #fff; margin-bottom: 15px; letter-spacing: 2px;}
+        
+        .target-screen { background: #fff; border: 4px solid #f472b6; border-radius: 15px; padding: 20px; margin-bottom: 20px; font-size: 1.15rem; font-weight: bold; min-height: 80px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 15px rgba(244,114,182,0.2); color: #831843;}
+        
+        .machine-window { background: linear-gradient(to bottom, #f0fdfa, #ccfbf1); height: 320px; border-radius: 15px; border: 6px solid #fbcfe8; position: relative; overflow: hidden; margin-bottom: 20px; box-shadow: inset 0 10px 20px rgba(0,0,0,0.05);}
+        .gantry { position: absolute; top: 0; left: 12.5%; width: 50px; height: 100%; transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 10; transform: translateX(-50%);}
+        .claw-string { position: absolute; top: 0; left: 23px; width: 4px; height: 30px; background: #94a3b8; transition: height 0.6s ease-in-out; }
+        .claw-head { position: absolute; top: 30px; left: 0; width: 50px; height: 40px; border: 5px solid #cbd5e1; border-top: none; border-radius: 0 0 20px 20px; transition: top 0.6s ease-in-out; background: rgba(255,255,255,0.5);}
+        .claw-head::before, .claw-head::after { content: ''; position: absolute; top: 0; width: 15px; height: 30px; border: 5px solid #cbd5e1; border-radius: 0 0 10px 10px; }
+        .claw-head::before { left: -10px; border-right: none; transform: rotate(20deg); }
+        .claw-head::after { right: -10px; border-left: none; transform: rotate(-20deg); }
+        
+        .conveyor-belt { position: absolute; bottom: 0; left: 0; right: 0; height: 75px; background: #e2e8f0; border-top: 5px solid #cbd5e1; display: flex; align-items: flex-end; padding-bottom: 5px; }
+        .toy { position: absolute; bottom: 5px; width: 110px; text-align: center; transition: transform 0.2s; display: flex; flex-direction: column; align-items: center; transform: translateX(-50%);}
+        .toy-emoji { font-size: 45px; margin-bottom: -8px; z-index: 2; text-shadow: 0 5px 10px rgba(0,0,0,0.1);}
+        .toy-box { background: white; color: #be185d; font-size: 0.95rem; font-weight: bold; padding: 6px; border-radius: 12px; border: 3px solid #f472b6; box-shadow: 0 4px 0 #fbcfe8; width: 100%; text-align: center; z-index: 3;}
+        
+        .controls { display: flex; justify-content: center; gap: 30px; align-items: center; background: #fce7f3; padding: 15px; border-radius: 20px; border: 3px solid #fbcfe8;}
+        .c-btn { width: 70px; height: 70px; background: #fff; border: 5px solid #f472b6; border-radius: 50%; font-size: 28px; color: #db2777; font-weight: bold; cursor: pointer; box-shadow: 0 6px 0 #fbcfe8; display: flex; justify-content: center; align-items: center; user-select: none; transition: 0.1s;}
+        .c-btn:active { transform: translateY(6px); box-shadow: 0 0 0 #fbcfe8; }
+        .c-btn-grab { width: 100px; height: 100px; background: #ec4899; border-color: #be185d; color: white; font-size: 24px; box-shadow: 0 8px 0 #9d174d; border-radius: 50%;}
+        .c-btn-grab:active { transform: translateY(8px); box-shadow: 0 0 0 #9d174d; }
+
+        .game-hud { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; color: #db2777; font-size: 1.3rem; background: #fff; padding: 10px 20px; border-radius: 15px; border: 2px solid #fbcfe8;}
+        
+        #gameFeedback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5rem; font-weight: bold; z-index: 20; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); display: none; background: rgba(0,0,0,0.85); padding: 15px 30px; border-radius: 15px; border: 4px solid; color: white; text-align: center; line-height: 1.4;}
+
+        /* Collection Box */
+        .collection-area { margin-top: 20px; background: #fff; padding: 15px 20px; border-radius: 20px; border: 4px dashed #fbcfe8; box-shadow: inset 0 0 10px rgba(244,114,182,0.1);}
+        .collection-box { display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; align-items: center; justify-content: flex-start; font-size: 2.5rem;}
+        .collected-toy { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2)); }
+
+        /* Result Modal */
+        #result-modal { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.85); z-index: 3000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; }
+        .result-box { background: #fff; width: 90%; max-width: 500px; border-radius: 20px; padding: 30px; text-align: center; box-shadow: 0 15px 50px rgba(0,0,0,0.5); border: 5px solid #f472b6; animation: popIn 0.5s;}
+        .r-btn { margin: 10px; padding: 12px 20px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; border: none; cursor: pointer; color: white; transition: 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);}
+        .r-btn:hover { transform: translateY(-2px); }
+        .btn-copy { background: #10b981; }
+        .btn-restart { background: #3b82f6; }
+        .btn-keep { background: #8b5cf6; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            .p1-container { flex-direction: column; }
+            .slot { min-width: 150px; font-size: 0.9rem;}
+            .letter-paper { padding: 20px; font-size: 1rem; }
+            .nav-btn { padding: 6px 10px; font-size: 0.9rem;}
+            .toy { width: 80px; }
+            .toy-emoji { font-size: 35px; }
+            .toy-box { font-size: 0.75rem; padding: 4px; }
+            .c-btn { width: 50px; height: 50px; font-size: 20px; }
+            .c-btn-grab { width: 80px; height: 80px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar" id="main-nav" style="display: none;">
+        <div class="nav-brand">📝 感謝信寫作特訓班</div>
+        <div class="nav-links">
+            <button class="nav-btn" onclick="switchPage(1)">1. 格式重組</button>
+            <button class="nav-btn" onclick="switchPage(2)">2. 範文一(比賽)</button>
+            <button class="nav-btn" onclick="switchPage(3)">3. 範文二(講座)</button>
+            <button class="nav-btn" onclick="switchPage(4)">4. 萬用背誦架構</button>
+            <button class="nav-btn" onclick="switchPage(5)">5. 夾娃娃測驗</button>
+        </div>
+    </div>
+
+    <div id="page0" class="page active" style="padding-top: 10vh;">
+        <div class="welcome-box">
+            <h1 class="welcome-title">📝 感謝信寫作特訓班</h1>
+            <p style="color: #64748b; margin-bottom: 30px; font-size: 1.1rem; line-height: 1.6;">歡迎來到禮儀文書寫作特訓班！<br>準備好迎接挑戰了嗎？</p>
+            <input type="text" id="studentName" class="name-input" placeholder="請輸入你的姓名..." autocomplete="off">
+            <br>
+            <button onclick="startGame()" class="start-btn">開始特訓 🚀</button>
+        </div>
+    </div>
+
+    <div id="page1" class="page">
+        <div id="p1-star" class="completion-star">🌟</div>
+        <h2 class="page-title">🧩 第一關：感謝信格式重組</h2>
+        
+        <div class="score-board">
+            👨‍🎓 學生：<span class="playerNameDisplay">同學</span> | 🏆 滿分：48分 | 🎯 合格：38分 | ⭐️ 目前總分：<span id="globalScore" class="score-val">0</span> 分
+        </div>
+
+        <p>點擊左側的「結構標籤」，然後點擊右側信件對應的虛線框填入。<br><b>玩法：答對 +2分，答錯 -1分！</b></p>
+        
+        <div class="p1-container">
+            <div class="p1-pills" id="p1-source">
+                </div>
+            
+            <div class="p1-structure" id="p1-target">
+                <div class="slot-row"><div class="slot" data-target="salutation">等待填入...</div></div>
+                <div class="slot-row center"><div class="slot" data-target="title">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 60px;" data-target="intro">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 80px;" data-target="praise1">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 80px;" data-target="praise2">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" style="width: 100%; min-height: 60px;" data-target="ending">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" data-target="closing" style="width: 150px;">等待填入...</div></div>
+                <div class="slot-row right" style="margin-top: 20px;"><div class="slot" data-target="signoff">等待填入...</div></div>
+                <div class="slot-row"><div class="slot" data-target="date">等待填入...</div></div>
+            </div>
+        </div>
+        <div id="p1-success" style="display:none; margin-top:20px; background:#dcfce3; color:#166534; padding:15px; border-radius:10px; font-weight:bold; text-align:center; border: 2px solid #16a34a;">
+            🎉 太棒了！感謝信的 9 大結構你已經完全掌握，請前往下一頁閱讀範文！
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h2 class="page-title">📖 第二關：範文分析一（比賽評判）</h2>
+        
+        <div class="legend-box">
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-intro)"></div> 引言 (概括感謝事項與表達謝意)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-praise)"></div> 貢獻與得著交錯 (強調受文者貢獻或作用)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-detail)"></div> 貢獻與得著交錯 (簡述參加者反應與得著)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-ending)"></div> 結尾 (展望將來與再次致謝)</div>
+            <div style="width:100%; font-weight:normal; color:#dc2626; font-size:0.95rem; margin-top: 5px;">
+                🔴 提示一：點擊字旁的 <span style="font-weight:bold;">紅點 🔴</span>，可查看<b>白話文解釋</b>。<br>
+                🔵 提示二：將滑鼠移至 <span style="border-bottom: 3px solid #38bdf8; font-weight:bold; color: #0369a1;">藍色底線</span> 上，可查看背後的<b>寫作策略</b>。
+            </div>
+        </div>
+
+        <div class="letter-paper">
+            <div>周正中先生<span class="vocab">台鑒<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">請對方看信的敬語，寫在上款名字後。</span></span>：</div>
+            <div style="text-align: center; font-weight: bold; margin: 20px 0;">感謝擔任比賽評判</div>
+            
+            <div style="text-indent: 0;" class="hl-intro">
+                <span class="strategy">　　承蒙　閣下撥冗蒞臨本月十一日的「親親媽咪」親子烹飪比賽，並擔任主席評判，令是次比賽圓滿舉行，<span class="vocab">居功至偉<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">形容在事情中貢獻極大。</span></span>，為表謝意，<span class="vocab">謹書專函<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">恭敬地寫這封專門的信件。</span></span>！<span class="st-tooltip">【概括感謝事項】在首段清楚交代對方出席的活動日期、名稱與擔任角色。</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;">
+                <span class="strategy hl-praise">　　比賽當天，正值母親節，　閣下百忙中抽空出席活動，與參加者和現場觀眾共度佳節，實屬難能可貴。在比賽前，　閣下分享了多年的入廚心得，講解挑選材料與烹調之間的關係，<span class="st-tooltip">【強調貢獻】具體指出對方在活動中做了什麼（如：抽空出席、分享心得），讓感謝顯得真誠而不空泛。</span></span><span class="hl-detail">讓參加者和現場觀眾獲益良多。</span><span class="strategy hl-praise">　閣下主持的廚神點評環節，更為是次比賽掀起高潮！　閣下專業、獨到的評語，<span class="st-tooltip">【強調貢獻】針對評判身分，讚揚其「專業、獨到」的點評。</span></span><span class="strategy hl-detail">不但讓參加者了解自身烹飪水平，更學會提升廚藝的方法，讓他們滿載而歸！<span class="st-tooltip">【參加者得著】呼應對方的貢獻，說明對方的付出如何具體幫助了參加者（了解水平、學會提升）。</span></span><span class="strategy hl-praise">在頒奬禮上，　閣下<span class="vocab">妙語連珠<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">說話巧妙，像連串的珍珠一樣。</span></span>，<span class="st-tooltip">【強調貢獻】形容對方言談風趣幽默，帶動氣氛。</span></span><span class="strategy hl-detail">更能鼓舞在場的家長和小孩藉着烹調和分享美食，增進彼此感情。雖然，不是每隊參賽組別都能獲取獎項，但　閣下分享的正面信息，感染場內所有人士，讓他們都能度過一個既充實又有意義的母親節！比賽也在一片歡樂聲中結束。<span class="st-tooltip">【參加者得著】總結活動達成了最初的目的（增進親子感情、充實有意義）。</span></span>
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-ending">
+                <span class="strategy">　　是次比賽得以順利完成，實有賴　閣下的<span class="vocab">鼎力支持<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">大力支持。</span></span>。<span class="st-tooltip">【再次肯定】總結對方的支持對活動成功的必要性。</span></span><span class="strategy">　　為讓市民享受烹飪的樂趣，本集團日後將會再次舉辦烹飪比賽或有關飲食的活動，希望屆時能得到　閣下繼續支持。<span class="st-tooltip">【展望將來】客套地表達期望未來繼續合作的意願。</span></span>謹此再一次致謝！
+            </div>
+
+            <div style="margin-top: 20px;">
+                　　順頌<br>
+                時祺
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px;">
+                <div>
+                    二零二五年五月十二日 
+                </div>
+                <div style="text-align: right;">
+                    致富世紀集團主席 <br>
+                    李兆強 　<br>
+                    李兆強謹啟
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h2 class="page-title">📖 第三關：範文分析二（講座講者）</h2>
+        
+        <div class="legend-box">
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-intro)"></div> 引言 (概括感謝事項與表達謝意)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-praise)"></div> 貢獻與得著交錯 (強調受文者貢獻或作用)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-detail)"></div> 貢獻與得著交錯 (簡述參加者反應與得著)</div>
+            <div class="legend-item"><div class="color-box" style="background:var(--hl-ending)"></div> 結尾 (展望將來與再次致謝)</div>
+        </div>
+
+        <div class="letter-paper">
+            <div>惠慈物理治療及復健中心<br>註冊物理治療師陳家洛先生<span class="vocab">台鑒<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">請對方看信的敬語。</span></span> ：</div>
+            <div style="text-align: center; font-weight: bold; margin: 20px 0;">感謝擔任講座講者</div>
+            
+            <div style="text-indent: 0;" class="hl-intro">
+                <span class="strategy">　　<span class="vocab">承蒙<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">受到別人的優待/恩惠。</span></span>　閣下於六月二十五日<span class="vocab">撥冗<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">請對方推開繁忙的事務抽出時間。</span></span>擔任「預防職業性足患」講座的講者<span class="st-tooltip">【概括感謝事項】交代對方擔任的具體活動及角色。</span></span>，讓參加者能深入了解職業性足患的成因和預防方法。 <span class="vocab">特修此函<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">特地寫這封信。</span></span>，代表本會向　閣下致以衷心的謝意。
+            </div>
+            
+            <div style="text-indent: 0; margin-top: 15px;">
+                <span class="strategy hl-praise">　　從事零售業的人士，因工作需要而長時間站立，經常出現腳部和腿部酸軟的問題。本會會員大都有這方面的困擾，卻苦無對策。承蒙　閣下百忙中抽空擔任講座嘉賓，為本會會員講解相關資訊，<span class="vocab">不勝感激<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">感激得無法用言語表達盡。</span></span>！<span class="st-tooltip">【交代背景與貢獻】先說明受眾的困擾，藉此突顯講者願意前來分享資訊的珍貴。</span></span><span class="strategy hl-praise">　閣下在講座中詳細講解職業性足患的種類，以及成因和影響，講解清晰，表達<span class="vocab">深入淺出<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">把深奧的道理用淺顯的語言表達出來。</span></span>，<span class="st-tooltip">【強調貢獻】讚揚講者表達能力高超，把困難的醫學知識解說得很清楚。</span></span><span class="hl-detail">令參加者獲得很多實用的資訊 。 </span><span class="strategy hl-praise">　閣下亦在講座中介紹有效的預防方法，<span class="st-tooltip">【強調貢獻】具體點出講授的實用內容。</span></span><span class="strategy hl-detail">使參加者能<span class="vocab">防患於未然<sup class="red-dot" onclick="toggleVocab(event, this)">🔴</sup><span class="v-tooltip">防備禍患於未發生之前。</span></span>。<span class="st-tooltip">【參加者得著】呼應前文，說明會員學到了預防方法。</span></span><span class="strategy hl-praise">另外，　閣下示範多種簡單易學的運動，<span class="st-tooltip">【強調貢獻】讚揚講者有實際的示範環節。</span></span><span class="strategy hl-detail">對患者改善腳部酸軟和足部腫痛的情況，非常有效。<span class="st-tooltip">【參加者得著】總結活動對會員的實質幫助。</span></span>
+            </div>
+
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-detail">
+                <span class="strategy">　　絕大部分的參加者表示非常滿意是次講座，認為內容切合他們的需要，並會向同事推薦是次講座。<span class="st-tooltip">【參加者反應】加入問卷或調查的具體回饋，增加感謝的說服力。</span></span>是次講座得以圓滿結束，實有賴　閣下鼎力支持。
+            </div>
+
+            <div style="text-indent: 0; margin-top: 15px;" class="hl-ending">
+                <span class="strategy">　　為加深零售業從業員對職業安全健康的認識，本會日後將會再度舉辦與職業安全健康有關的講座，還望屆時能得到　閣下繼續支持。<span class="st-tooltip">【展望將來】客套地表達期望未來繼續合作的意願。</span></span>謹再次致以衷心謝意。
+            </div>
+
+            <div style="margin-top: 20px;">
+                　　順頌<br>
+                時祺
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px;">
+                <div>
+                    二零 二五 年六月二十五日
+                </div>
+                <div style="text-align: right;">
+                    香港零售業協會<br>
+                    教育及培訓部主任<br>
+                    周瀚 <br>
+                    周 瀚 謹啟
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <h2 class="page-title">📝 第四關：萬用背誦架構與自我增值</h2>
+        <p>這是一個標準的感謝信模版，<b>主體段落已為你整理成「貢獻與得著交錯」的高分結構</b>。請根據考試題目替換<span style="color:var(--accent); font-weight:bold;">黃色底線</span>的內容！點擊「💡 自我增值」探索更多高分句型與詞彙解釋！</p>
+        
+        <div class="template-grid">
+            <div class="t-row">
+                <div class="t-header">
+                    1. 上款與標題 
+                    <div style="display:flex; gap: 10px;">
+                        <button class="self-improve-btn" onclick="openModal('salutation')">💡 自我增值 (上款)</button>
+                        <button class="self-improve-btn" onclick="openModal('title')">💡 自我增值 (標題)</button>
+                    </div>
+                </div>
+                <div class="t-content">
+                    <div><span class="t-blank">機構名稱</span> <span class="t-blank">部門</span> <span class="t-blank">職銜</span> <span class="t-blank">姓名</span> 先生/女士 台鑒：</div>
+                    <div style="text-align:center; font-weight:bold; margin-top: 15px;">感謝擔任 <span class="t-blank">活動項目</span> <span class="t-blank">角色 (如:主禮嘉賓)</span></div>
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">2. 引言 (概括感謝事項與表達謝意) <button class="self-improve-btn" onclick="openModal('intro')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　承蒙　閣下於 <span class="t-blank">活動日期</span> 撥冗蒞臨/擔任 <span class="t-blank">活動名稱</span> 的 <span class="t-blank">角色</span>，令活動得以圓滿舉行。為表謝意，特修此函。
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">3. 主體 (強調貢獻與參加者得著交錯鋪排) 
+                    <div style="display:flex; gap: 10px;">
+                        <button class="self-improve-btn" onclick="openModal('praise')">💡 自我增值 (強調貢獻)</button>
+                        <button class="self-improve-btn" onclick="openModal('participant')">💡 自我增值 (參加者得著)</button>
+                    </div>
+                </div>
+                <div class="t-content">
+                    　　活動當天，正值 <span class="t-blank">節日/特殊日子 (可省略)</span>，　閣下百忙中抽空出席 <span class="t-blank">擔任的角色/任務</span>，實屬難能可貴。在活動中，　閣下 <span class="t-blank">寫出對方第一項具體的貢獻/講解了什麼</span>，<span class="t-blank">選用讚美詞庫 (如:深入淺出)</span>，不但讓參加者 <span class="t-blank">寫出學到了什麼知識</span>，更讓他們 <span class="t-blank">寫出心態/技能上的提升</span>，實在獲益良多。<br><br>
+                    　　另外，　閣下 <span class="t-blank">寫出對方第二項具體的貢獻/活動亮點</span>，<span class="t-blank">選用讚美詞庫 (如:妙語連珠)</span>，使參加者能 <span class="t-blank">寫出參加者的另一項得著</span>，讓大家滿載而歸。<br><br>
+                    　　在 <span class="t-blank">活動的特定環節 (如:頒獎禮上/問答環節)</span>，　閣下 <span class="t-blank">寫出第三項貢獻 (如:耐心解答/親身示範)</span>，更能 <span class="t-blank">寫出對參加者心態或氣氛的影響 (如:鼓舞在場人士/帶動全場氣氛)</span>，讓他們 <span class="t-blank">最終的心靈得著 (如:度過一個充實的節日)</span>。
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">4. 結語 (展望將來與再次致謝) <button class="self-improve-btn" onclick="openModal('end')">💡 自我增值</button></div>
+                <div class="t-content">
+                    　　是次 <span class="t-blank">活動名稱</span> 得以順利完成/圓滿結束，實有賴　閣下的鼎力支持。為 <span class="t-blank">推廣的願景 (如:加深業界認識/讓市民享受樂趣)</span>，本會/本集團日後將會再次舉辦 <span class="t-blank">相關類型的活動</span>，希望/還望屆時能得到　閣下繼續支持。謹此再一次致以衷心謝意！
+                </div>
+            </div>
+
+            <div class="t-row">
+                <div class="t-header">5. 祝頌語及下款 
+                    <div style="display:flex; gap: 10px;">
+                        <button class="self-improve-btn" onclick="openModal('closing')">💡 自我增值 (祝頌語)</button>
+                        <button class="self-improve-btn" onclick="openModal('signoff')">💡 自我增值 (下款與日期)</button>
+                    </div>
+                </div>
+                <div class="t-content">
+                    &emsp;&emsp;敬祝<br>
+                    <span class="t-blank">台安 / 商祺 / 教安</span><br><br>
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+                        <div>
+                            <span class="t-blank">發信日期</span>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="t-blank">機構及職銜</span><br>
+                            <i>(簽署)</i><br>
+                            <span class="t-blank">發信人署名</span> 啟告語
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="improve-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title" id="im-title">自我增值：專業詞彙與句型參考</h3>
+                <button class="modal-close" onclick="closeModalWindow()">X</button>
+            </div>
+            <div class="modal-content" id="im-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <div id="p5-star" class="completion-star">🌟</div>
+        <h2 class="page-title">🕹️ 終極考驗：UFO CATCHER 測驗</h2>
+        <p>控制搖桿對準正確的答案娃娃，按下「抓取」！(共 15 題)<br><b>玩法：答對 +2分，答錯 -1分！</b></p>
+        
+        <div class="game-hud">
+            <div>題目：<span id="qCount">1</span>/15</div>
+            <div>⭐️ 分數：<span id="ticketCount">0</span></div>
+        </div>
+
+        <div class="arcade-cabinet">
+            <div class="arcade-header">✨ UFO CATCHER ✨</div>
+            <div class="target-screen" id="questionDisplay">載入題目中...</div>
+            
+            <div class="machine-window">
+                <div class="gantry" id="clawGantry">
+                    <div class="claw-string" id="clawString"></div>
+                    <div class="claw-head" id="clawHead"></div>
+                </div>
+                <div class="conveyor-belt" id="belt">
+                    </div>
+                <div id="gameFeedback"></div>
+            </div>
+
+            <div class="controls">
+                <div class="c-btn" onclick="moveArcadeClaw('left')">◀</div>
+                <div class="c-btn c-btn-grab" onclick="grabArcadeToy()">CATCH</div>
+                <div class="c-btn" onclick="moveArcadeClaw('right')">▶</div>
+            </div>
+        </div>
+
+        <div class="collection-area">
+            <h3 style="color: #db2777; margin-top: 0; margin-bottom: 10px;">🎁 戰利品收集箱</h3>
+            <div id="collectionBox" class="collection-box"></div>
+        </div>
+    </div>
+
+    <div id="result-modal">
+        <div class="result-box">
+            <h2 style="color: #db2777; font-size: 2rem; margin-top: 0;">🎉 測驗完成！</h2>
+            <p style="font-size: 1.2rem;">你的最終得分是：</p>
+            <div style="font-size: 3rem; font-weight: 900; color: #f59e0b; margin: 10px 0;"><span id="finalScoreText"></span> / 48</div>
+            <p id="passStatus" style="font-weight: bold; font-size: 1.2rem;"></p>
+            
+            <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
+                <button class="r-btn btn-copy" onclick="copyScore()">📋 一鍵複製成績</button>
+                <button class="r-btn btn-restart" onclick="location.reload()">🔄 重新開始</button>
+                <button class="r-btn btn-keep" onclick="closeResultModal()">👀 保留答案 (稍後溫習)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Confetti Animation ---
+        function fireConfetti() {
+            const colors = ['#fce18a', '#ff726f', '#8be9fd', '#60a5fa', '#a78bfa', '#f472b6', '#4ade80'];
+            for(let i=0; i<150; i++) {
+                let confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 20 + 10) + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.top = '-20px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.opacity = Math.random() + 0.5;
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.borderRadius = (Math.random() > 0.5 ? '50%' : '0'); 
+                document.body.appendChild(confetti);
+
+                let fallDuration = Math.random() * 3 + 2;
+                let endTranslateY = window.innerHeight + 50;
+                let rotation = Math.random() * 720 - 360;
+                let sway = Math.random() * 200 - 100;
+
+                let fallAnimation = confetti.animate([
+                    { transform: `translate3d(0, 0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${sway}px, ${endTranslateY}px, 0) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDuration * 1000,
+                    easing: 'cubic-bezier(.37,0,.63,1)'
+                });
+
+                fallAnimation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // --- Name Registration & Start ---
+        let studentName = "同學";
+        
+        function startGame() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            if(nameInput) {
+                studentName = nameInput;
+            }
+            
+            // Update display names
+            document.querySelectorAll('.playerNameDisplay').forEach(el => el.innerText = studentName);
+            
+            // Hide Page 0, Show Navbar, Show Page 1
+            document.getElementById('page0').classList.remove('active');
+            document.getElementById('main-nav').style.display = 'flex';
+            switchPage(1);
+            
+            // Initialize Audio Context on user interaction
+            initAudio();
+        }
+
+        // --- Web Audio API Sound Effects ---
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, vol = 0.1) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function playClickSound() { playTone(600, 'sine', 0.1, 0.05); }
+        function playGrabSound() { 
+            playTone(150, 'sawtooth', 0.3, 0.1); 
+            setTimeout(() => playTone(200, 'square', 0.2, 0.05), 300); 
+        }
+        function playCorrectSound() { 
+            playTone(523.25, 'sine', 0.15, 0.1); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.15, 0.1), 100); // E5
+            setTimeout(() => playTone(783.99, 'sine', 0.3, 0.1), 200); // G5
+        }
+        function playWrongSound() {
+            playTone(300, 'sawtooth', 0.3, 0.1);
+            setTimeout(() => playTone(250, 'sawtooth', 0.4, 0.1), 200);
+        }
+
+        // Global Click Listener for Sounds
+        document.addEventListener('click', (e) => {
+            if(audioCtx) { initAudio(); }
+            const target = e.target;
+            if(target.closest('button') || target.closest('.nav-btn') || target.closest('.pill') || target.closest('.slot') || target.closest('.c-btn') || target.closest('.improve-item') || target.closest('.red-dot')) {
+                if(!target.closest('.c-btn-grab')) {
+                    playClickSound();
+                }
+            }
+        });
+
+        // --- Global Score Logic ---
+        let globalScore = 0;
+        
+        function addScore(points) {
+            globalScore += points;
+            document.getElementById('globalScore').innerText = globalScore;
+            document.getElementById('ticketCount').innerText = globalScore;
+        }
+
+        // --- Navigation ---
+        function switchPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+            document.querySelectorAll('.nav-btn')[pageNum-1].classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // --- Toggle Vocabulary Red Dots ---
+        function toggleVocab(e, element) {
+            e.stopPropagation();
+            // Close others first
+            document.querySelectorAll('.v-tooltip.show').forEach(t => {
+                if(t !== element.nextElementSibling) t.classList.remove('show');
+            });
+            element.nextElementSibling.classList.toggle('show');
+        }
+
+        // Close tooltips when clicking outside
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.v-tooltip.show').forEach(t => t.classList.remove('show'));
+        });
+
+        // --- Page 1: Structure Matching Logic ---
+        const p1Data = [
+            { id: "salutation", text: "上款(公司名稱+職稱+姓名+稱謂+提稱語)" }, { id: "title", text: "標題" },
+            { id: "intro", text: "1. 引言 (概括感謝事項與表達謝意)" }, { id: "praise1", text: "2. 主體 (強調貢獻與參加者得著一)" },
+            { id: "praise2", text: "3. 主體 (強調貢獻與參加者得著二)" }, { id: "ending", text: "4. 結語 (展望將來與再次致謝)" },
+            { id: "closing", text: "祝頌語" }, { id: "signoff", text: "下款 (機構及職銜/簽署/署名/啟告語)" },
+            { id: "date", text: "發信日期" }
+        ];
+        
+        let p1ActivePill = null;
+        let p1CorrectCount = 0;
+
+        function initPage1() {
+            const source = document.getElementById('p1-source');
+            const shuffled = [...p1Data].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach(item => {
+                let pill = document.createElement('div');
+                pill.className = 'pill';
+                pill.innerText = item.text;
+                pill.dataset.target = item.id;
+                
+                pill.onclick = function() {
+                    document.querySelectorAll('.p1-pills .pill').forEach(p => p.classList.remove('selected'));
+                    this.classList.add('selected');
+                    p1ActivePill = this;
+                };
+                source.appendChild(pill);
+            });
+
+            document.querySelectorAll('.slot').forEach(slot => {
+                slot.onclick = function() {
+                    if(this.classList.contains('filled')) return;
+                    if(!p1ActivePill) { alert('請先點擊左側的結構標籤！'); return; }
+                    
+                    if(this.dataset.target === p1ActivePill.dataset.target) {
+                        this.innerText = p1ActivePill.innerText;
+                        this.classList.add('filled');
+                        p1ActivePill.classList.add('used');
+                        p1ActivePill = null;
+                        p1CorrectCount++;
+                        addScore(2); // 答對加 2 分
+                        playCorrectSound();
+                        
+                        if(p1CorrectCount === p1Data.length) {
+                            document.getElementById('p1-success').style.display = 'block';
+                            document.getElementById('p1-star').style.display = 'block';
+                            fireConfetti(); // 通關灑落彩帶
+                        }
+                    } else {
+                        this.classList.add('error');
+                        addScore(-1); // 答錯扣 1 分
+                        playWrongSound();
+                        setTimeout(() => this.classList.remove('error'), 400);
+                    }
+                };
+            });
+        }
+        initPage1();
+
+        // --- Page 4: Self-Improvement Modal Data (Fully updated with all isolated examples) ---
+        const improveData = {
+            salutation: { title: "上款", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 稱呼公式：公司＋部門＋職銜＋姓名＋先生/女士＋提稱語</div><div class="improve-example"><b>📝 應用例句：</b><br>致富世紀集團公關部經理劉小鳳女士台鑒：</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 上款範例一 (個人)</div><div class="improve-example"><b>📝 應用例句：</b>周正中先生台鑒：</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 上款範例二 (連同機構職銜)</div><div class="improve-example"><b>📝 應用例句：</b>惠慈物理治療及復健中心<br>註冊物理治療師陳家洛先生台鑒：</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：台鑒</div><div class="improve-example"><b>📖 解釋：</b>「台」是尊稱對方，「鑒」是請對方看信，「台鑒」即請對方察閱的意思，是最常用的通用提稱語。<br><b>📝 應用例句：</b>陳大文先生台鑒：</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：鈞鑒 / 尊鑒</div><div class="improve-example"><b>📖 解釋：</b>「鈞鑒」通常用於寫給長輩或直屬上級；「尊鑒」同樣為非常尊敬的用法。<br><b>📝 應用例句：</b>總經理張富貴先生鈞鑒：</div></div>` 
+            },
+            title: { title: "標題", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 標題公式一：感謝＋動詞＋感謝項目</div><div class="improve-example"><b>📝 應用例句：</b><br>感謝參加公益活動<br>感謝擔任酒會嘉賓</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 標題公式二：感謝項目＋感謝信/感謝函</div><div class="improve-example"><b>📝 應用例句：</b><br>籌辦產品展銷感謝信<br>面試感謝函</div></div>
+                <div class="improve-item"><div class="improve-phrase">⚠️ 寫作提醒</div><div class="improve-example"><b>📖 解釋：</b>標題必須<b>置中對齊</b>，並且<b>不需要</b>在句尾加上任何標點符號（如句號）。<br><b>📝 應用例句：</b>（正確寫法）感謝擔任比賽評判</div></div>` 
+            },
+            intro: { title: "引言 (概括感謝事項與表達謝意)", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 示範句一：承蒙... 令活動圓滿舉行...</div><div class="improve-example"><b>📝 應用例句：</b>承蒙　閣下撥冗蒞臨本月十一日的親子烹飪比賽，令是次比賽圓滿舉行，為表謝意，謹書專函！</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 示範句二：特修此函，代表本會向 閣下致謝...</div><div class="improve-example"><b>📝 應用例句：</b>承蒙　閣下於六月二十五日擔任講座講者，特修此函，代表本會向　閣下致以衷心的謝意。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：承蒙</div><div class="improve-example"><b>📖 解釋：</b>指受到別人的恩惠/優待。<br><b>📝 應用例句：</b>承蒙 閣下大力支持，本會不勝感激。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：撥冗</div><div class="improve-example"><b>📖 解釋：</b>請對方推開繁忙的事務，抽出時間。<br><b>📝 應用例句：</b>承蒙 閣下撥冗出席，令大會生色不少。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：特修此函</div><div class="improve-example"><b>📖 解釋：</b>「特地寫這封信」的文言寫法，顯得非常有禮貌與正式。<br><b>📝 應用例句：</b>為表謝意，特修此函。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：謹書專函</div><div class="improve-example"><b>📖 解釋：</b>恭敬地寫這封專門的信件。<br><b>📝 應用例句：</b>本公司為表謝意，謹書專函以達。</div></div>`
+            },
+            praise: { title: "主體一 (強調對方貢獻 - 依場合變化)", html: `
+                <div class="improve-item"><div class="improve-phrase">🌟 講座/演講：深入淺出</div><div class="improve-example"><b>📖 解釋：</b>把深奧的道理用淺顯的語言表達出來。<br><b>📝 應用例句：</b>閣下講解清晰，表達深入淺出，令參加者十分投入。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 講座/演講：見解精闢</div><div class="improve-example"><b>📖 解釋：</b>見解獨到深刻。<br><b>📝 應用例句：</b>閣下學養深厚，對行業發展見解精闢，定能啟發聽眾。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 講座/演講：發人深省</div><div class="improve-example"><b>📖 解釋：</b>啟發人深刻思考。<br><b>📝 應用例句：</b>閣下的分享發人深省，令學生反思良多。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 講座/演講：引人入勝</div><div class="improve-example"><b>📖 解釋：</b>吸引人進入美妙的境界。<br><b>📝 應用例句：</b>閣下在講座中引經據典，令沉悶的學術話題變得引人入勝。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 比賽/評審：眼光獨到</div><div class="improve-example"><b>📖 解釋：</b>觀察敏銳準確。<br><b>📝 應用例句：</b>閣下眼光獨到，能準確發掘參賽者的潛力。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 比賽/評審：評語中肯</div><div class="improve-example"><b>📖 解釋：</b>評論客觀恰當。<br><b>📝 應用例句：</b>閣下評語精準中肯，讓參賽者大有啟發。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 比賽/評審：一針見血</div><div class="improve-example"><b>📖 解釋：</b>說話簡潔而能切中要害。<br><b>📝 應用例句：</b>閣下點評一針見血，不僅指出不足，更提供寶貴建議。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 比賽/評審：造詣精湛</div><div class="improve-example"><b>📖 解釋：</b>學問或技術達到極高水準。<br><b>📝 應用例句：</b>閣下廚藝精湛，其示範讓觀眾大開眼界。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 主禮/開幕：蓬蓽生輝</div><div class="improve-example"><b>📖 解釋：</b>形容貴客來訪令主人感到榮耀。<br><b>📝 應用例句：</b>承蒙　閣下百忙之中撥冗主禮，令大會蓬蓽生輝。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 主禮/開幕：生色不少</div><div class="improve-example"><b>📖 解釋：</b>增加光彩。<br><b>📝 應用例句：</b>閣下的蒞臨，令是次活動生色不少。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：居功至偉</div><div class="improve-example"><b>📖 解釋：</b>形容在事情中貢獻極大。<br><b>📝 應用例句：</b>是次活動得以圓滿結束，閣下居功至偉。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：貢獻卓著</div><div class="improve-example"><b>📖 解釋：</b>建立了很好的功績，貢獻極大。<br><b>📝 應用例句：</b>閣下對推動環保貢獻卓著，實乃業界翹楚。</div></div>
+            `},
+            participant: { title: "主體二 (參加者的各種得著)", html: `
+                <div class="improve-item"><div class="improve-phrase">💡 知識與見識：茅塞頓開</div><div class="improve-example"><b>📖 解釋：</b>形容思想忽然開竅，立刻明白了某個道理。<br><b>📝 應用例句：</b>聽畢　閣下的精彩分享，參加者皆有茅塞頓開之感。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 知識與見識：大開眼界</div><div class="improve-example"><b>📖 解釋：</b>開闊視野，增長見識。<br><b>📝 應用例句：</b>閣下的精彩示範讓大家大開眼界。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 知識與見識：豁然開朗</div><div class="improve-example"><b>📖 解釋：</b>由狹窄幽暗突然變得寬闊明亮；也比喻突然領悟。<br><b>📝 應用例句：</b>經過閣下的指導，學生對未來的發展方向豁然開朗。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 知識與見識：獲益良多</div><div class="improve-example"><b>📖 解釋：</b>獲得很多好處或學習到很多知識。<br><b>📝 應用例句：</b>參加者從講座中學習到實用技巧，實在獲益良多。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 心態與情感：備受鼓舞</div><div class="improve-example"><b>📖 解釋：</b>受到極大的鼓勵。<br><b>📝 應用例句：</b>閣下的奮鬥經歷讓在場學生備受鼓舞。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 心態與情感：深受啟發</div><div class="improve-example"><b>📖 解釋：</b>受到很大的啟示。<br><b>📝 應用例句：</b>參加者對閣下分享的新理念深受啟發。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 心態與情感：如沐春風</div><div class="improve-example"><b>📖 解釋：</b>比喻受到良師的教誨，感到十分愉快。<br><b>📝 應用例句：</b>閣下親切的指導讓參賽者如沐春風。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 技能與實用：防患於未然</div><div class="improve-example"><b>📖 解釋：</b>防備禍患於未發生之前。<br><b>📝 應用例句：</b>參加者學會了預防技巧，達到防患於未然的效果。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 技能與實用：學以致用</div><div class="improve-example"><b>📖 解釋：</b>將學到的知識應用到實際生活中。<br><b>📝 應用例句：</b>會員表示能將所學的知識學以致用。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 技能與實用：融會貫通</div><div class="improve-example"><b>📖 解釋：</b>把各方面的知識和道理融化匯合，得到全面透徹的理解。<br><b>📝 應用例句：</b>學生學會了新技巧，並能將其融會貫通。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 技能與實用：滿載而歸</div><div class="improve-example"><b>📖 解釋：</b>形容收穫非常豐富。<br><b>📝 應用例句：</b>參加者不僅學會技巧，更獲得寶貴經驗，絕對是滿載而歸。</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 寫作策略：連結貢獻與得著</div><div class="improve-example"><b>📖 解釋：</b>寫作時，要把對方的「貢獻」和參加者的「得著」扣連起來。<br><b>📝 應用例句：</b>（因為）閣下專業的指導，（所以）讓參加者了解自身水平，學會提升方法。</div></div>
+            `},
+            end: { title: "結語 (展望將來與再次致謝)", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 感謝信結尾兩大要素</div><div class="improve-example"><b>📖 解釋：</b>感謝信的結尾不需要要求對方回覆（不寫祈請示覆），只需要：1. 展望將來（希望再合作） 2. 再次致謝。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：鼎力支持</div><div class="improve-example"><b>📖 解釋：</b>大力支持（多用於感謝別人）。<br><b>📝 應用例句：</b>是次比賽得以順利完成，實有賴　閣下的鼎力支持。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 展望將來句式</div><div class="improve-example"><b>📖 解釋：</b>客套地表達期望未來繼續合作的意願。<br><b>📝 應用例句：</b>祈盼日後能再有合作機會。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 展望將來句式 (攜手合作)</div><div class="improve-example"><b>📖 解釋：</b>期望未來能共同合作。<br><b>📝 應用例句：</b>期望未來能與 貴公司再次攜手合作。</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 再次致謝句式</div><div class="improve-example"><b>📖 解釋：</b>在信件末尾重申謝意，加強感情。<br><b>📝 應用例句：</b>在此，再一次向　閣下致以最衷心的謝意！</div></div>`
+            },
+            closing: { title: "祝頌語", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 祝頌語結構：頌語 (動詞) ＋ 祝語 (名詞)</div><div class="improve-example"><b>📖 解釋：</b>祝頌語分兩部分：「頌語」是動詞，表示致敬或勉勵的短語（如敬頌、順頌）；「祝語」是名詞，表示具體祝福的內容（如台安、商祺）。</div></div>
+                <div class="improve-item"><div class="improve-phrase">🌟 常見配搭一覽表</div><div class="improve-example">
+                    <b>📝 通用/平輩：</b><br>敬頌 大安 / 順頌 時祺 / 敬祝 台安<br><br>
+                    <b>📝 商業界：</b><br>敬頌 商祺 / 順祝 籌安 / 順頌 財安<br><br>
+                    <b>📝 教育界/學者：</b><br>敬頌 學安 / 敬祝 教安 / 順頌 文祺
+                </div></div>
+                <div class="improve-item"><div class="improve-phrase">⚠️ 格式排版要求</div><div class="improve-example"><b>📖 解釋：</b>在信件末段後，頌語（如：敬祝）必須<b>低兩格（空兩個全形空格）</b>書寫，而祝語（如：台安）則必須在<b>下一行頂格（最左側）</b>書寫。<br><b>📝 應用例句：</b><br>　　敬祝<br>台安</div></div>`
+            },
+            signoff: { title: "下款與發信日期", html: `
+                <div class="improve-item"><div class="improve-phrase">📌 下款標準排列方式</div><div class="improve-example"><b>📖 解釋：</b>正式公函的下款必須嚴格依序由上至下排列：<br>1. 機構名稱 (可省略若前綴於職銜)<br>2. 職銜<br>3. 簽署<br>4. 署名 (打印正楷)<br>5. 敬辭 (啟告語)</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 下款範例一</div><div class="improve-example"><b>📝 應用例句：</b><br>致富世紀集團主席<br>李兆強　<br>李兆強 謹啟</div></div>
+                <div class="improve-item"><div class="improve-phrase">📌 下款範例二</div><div class="improve-example"><b>📝 應用例句：</b><br>香港零售業協會<br>教育及培訓部主任<br>周瀚<br>周瀚 謹啟</div></div>
+                <div class="improve-item"><div class="improve-phrase">💡 詞彙解釋：啟告語</div><div class="improve-example"><b>📖 解釋：</b>「啟」代表陳述、說明。例如「謹啟」，「謹」代表恭敬。放在下款署名之後，表示這封信是恭敬地陳述的。<br><b>📝 應用例句：</b>陳大文 謹啟</div></div>
+                <div class="improve-item"><div class="improve-phrase">⚠️ 發信日期格式</div><div class="improve-example"><b>📖 解釋：</b>寫信時間：<b>活動後1-2天</b>。日期必須獨立成行，並在最左側（頂格）書寫。年份必須寫全，可使用阿拉伯或中文數字。<br><b>📝 應用例句：</b>2025年5月15日 或 二零二五年五月十五日。</div></div>`
+            }
+        };
+
+        function openModal(section) {
+            const modal = document.getElementById('improve-modal');
+            const data = improveData[section];
+            document.getElementById('im-title').innerText = "自我增值：" + data.title;
+            const contentBox = document.getElementById('im-content');
+            contentBox.innerHTML = data.html;
+            
+            contentBox.querySelectorAll('.improve-item').forEach(item => {
+                item.onclick = function() { this.classList.toggle('open'); };
+            });
+            modal.style.display = 'flex';
+        }
+
+        function closeModalWindow() {
+            document.getElementById('improve-modal').style.display = 'none';
+        }
+
+        // --- Page 5: Arcade Game Logic (Tailored for Thank You Letters with reasons) ---
+        const questions = [
+            { 
+                q: "感謝信開首第一段（引言）通常包含什麼？", 
+                opts: [
+                    { text: "概括感謝事項與表達謝意", isCorrect: true, reason: "" },
+                    { text: "投訴活動安排不當", isCorrect: false, reason: "這是投訴信的內容，不適合感謝信。" },
+                    { text: "要求對方賠償損失", isCorrect: false, reason: "這是索償信的內容，不適合感謝信。" },
+                    { text: "詢問產品報價", isCorrect: false, reason: "這是查詢信的內容，不適合感謝信。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "感謝信的標題格式通常是？", 
+                opts: [
+                    { text: "感謝擔任/出席(感謝項目)", isCorrect: true, reason: "" },
+                    { text: "邀請擔任主禮嘉賓", isCorrect: false, reason: "這是邀請信的標題寫法。" },
+                    { text: "關於產品退貨的要求", isCorrect: false, reason: "這是投訴或要求信的標題寫法。" },
+                    { text: "申請職位空缺", isCorrect: false, reason: "這是求職信的標題寫法。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "哪個詞語語氣更莊重，適合用來表達「一直仰慕」？", 
+                opts: [
+                    { text: "素仰", isCorrect: true, reason: "" },
+                    { text: "略有耳聞", isCorrect: false, reason: "「略有耳聞」指稍微聽說過，不夠莊重與尊敬。" },
+                    { text: "道聽塗說", isCorrect: false, reason: "貶義詞，指沒有根據的傳聞，不可用於讚美。" },
+                    { text: "毫不知情", isCorrect: false, reason: "完全不符合邏輯。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "讚美講座講者表達清晰，可以用哪個詞彙？", 
+                opts: [
+                    { text: "深入淺出", isCorrect: true, reason: "" },
+                    { text: "不知所云", isCorrect: false, reason: "貶義詞，指說話混亂，使人無法理解。" },
+                    { text: "信口開河", isCorrect: false, reason: "貶義詞，指不負責任地隨口亂說。" },
+                    { text: "詞不達意", isCorrect: false, reason: "貶義詞，指言語不能準確表達意思。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "讚美比賽評判的眼光，最適合用哪個詞彙？", 
+                opts: [
+                    { text: "評語中肯、眼光獨到", isCorrect: true, reason: "" },
+                    { text: "偏信偏聽", isCorrect: false, reason: "貶義詞，指片面聽信一方面的話，不客觀。" },
+                    { text: "胡言亂語", isCorrect: false, reason: "貶義詞，指沒有根據地亂說。" },
+                    { text: "指鹿為馬", isCorrect: false, reason: "貶義詞，指顛倒是非。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "「撥冗」在感謝信中的意思是？", 
+                opts: [
+                    { text: "請對方抽出時間", isCorrect: true, reason: "" },
+                    { text: "隨意掛斷電話", isCorrect: false, reason: "完全錯誤的解釋。" },
+                    { text: "拒絕參與活動", isCorrect: false, reason: "意思與原意相反。" },
+                    { text: "撥出活動經費", isCorrect: false, reason: "「冗」是指繁忙事務，與金錢無關。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "以下哪個是結尾段「展望將來」的常見句式？", 
+                opts: [
+                    { text: "祈盼日後能再有合作機會", isCorrect: true, reason: "" },
+                    { text: "請於下週前回覆", isCorrect: false, reason: "感謝信不需要對方回覆。" },
+                    { text: "如蒙俯允定必增色不少", isCorrect: false, reason: "這是邀請信用語，不是結尾的展望。" },
+                    { text: "特此奉告並候回音", isCorrect: false, reason: "感謝信不需要等候回音。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "「居功至偉」的意思是？", 
+                opts: [
+                    { text: "形容在事情中貢獻極大", isCorrect: true, reason: "" },
+                    { text: "形容房屋建築十分巨大", isCorrect: false, reason: "字面誤解，與房屋無關。" },
+                    { text: "形容態度傲慢目中無人", isCorrect: false, reason: "貶義解釋，這是一個褒義詞。" },
+                    { text: "形容做事徹底失敗", isCorrect: false, reason: "意思完全相反。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "「特修此函」的意思是？", 
+                opts: [
+                    { text: "特地寫這封信", isCorrect: true, reason: "" },
+                    { text: "特地修理這封損壞的信", isCorrect: false, reason: "「修」在這裡是指書寫/撰寫，不是修理。" },
+                    { text: "特地退回這封錯誤的信", isCorrect: false, reason: "錯誤解釋。" },
+                    { text: "特地影印這封信件", isCorrect: false, reason: "錯誤解釋。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "感謝信的主體段落通常要結合哪兩方面來寫？", 
+                opts: [
+                    { text: "對方貢獻與參加者得著", isCorrect: true, reason: "" },
+                    { text: "對方背景與公司歷史", isCorrect: false, reason: "這些不是感謝信的核心內容。" },
+                    { text: "活動預算與具體開支", isCorrect: false, reason: "公函中不需要交代這些內部資訊。" },
+                    { text: "投訴原因與賠償要求", isCorrect: false, reason: "這是投訴信的寫法。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "感謝信結尾的「再次致謝」通常怎麼寫？", 
+                opts: [
+                    { text: "再次向 閣下致以衷心謝意", isCorrect: true, reason: "" },
+                    { text: "祈請於下週前賜覆為盼", isCorrect: false, reason: "感謝信結尾不需要要求對方回覆。" },
+                    { text: "如蒙惠告不勝感激", isCorrect: false, reason: "感謝信結尾不需要要求對方回覆。" },
+                    { text: "特此奉告並候回音", isCorrect: false, reason: "感謝信結尾不需要要求對方回覆。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "感謝信通常在活動完結後多久發出最合適？", 
+                opts: [
+                    { text: "活動後一至兩天內", isCorrect: true, reason: "" },
+                    { text: "活動舉行前一個月", isCorrect: false, reason: "活動還沒發生，不能預先發感謝信。" },
+                    { text: "活動結束後半年", isCorrect: false, reason: "時間隔太久，失去了致謝的意義。" },
+                    { text: "活動結束後一年", isCorrect: false, reason: "時間隔太久，失去了致謝的意義。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "「不勝感激」的意思是？", 
+                opts: [
+                    { text: "感激得無法用言語表達盡", isCorrect: true, reason: "" },
+                    { text: "不能勝任這份辛苦的工作", isCorrect: false, reason: "「不勝」這裡是無法盡數的意思，不是指勝任工作。" },
+                    { text: "內心一點也不覺得感激", isCorrect: false, reason: "意思完全相反。" },
+                    { text: "不想對別人表達感謝", isCorrect: false, reason: "意思完全相反。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "以下哪個詞語代表「防備禍患於未發生之前」？", 
+                opts: [
+                    { text: "防患於未然", isCorrect: true, reason: "" },
+                    { text: "亡羊補牢", isCorrect: false, reason: "「亡羊補牢」是指發生問題後才去補救。" },
+                    { text: "臨渴掘井", isCorrect: false, reason: "「臨渴掘井」是指事到臨頭才想辦法，太遲了。" },
+                    { text: "杞人憂天", isCorrect: false, reason: "「杞人憂天」是指不必要的、無根據的憂慮。" }
+                ],
+                ans: 0 
+            },
+            { 
+                q: "感謝信的下款必須包含的元素順序是？", 
+                opts: [
+                    { text: "職銜+簽署+署名+啟告語", isCorrect: true, reason: "" },
+                    { text: "署名+職銜+日期", isCorrect: false, reason: "順序錯誤，且職銜應該在署名之前。" },
+                    { text: "簽署+發信日期", isCorrect: false, reason: "元素不完整，缺少了職銜、署名和啟告語。" },
+                    { text: "啟告語+署名+簽署", isCorrect: false, reason: "順序完全顛倒了。" }
+                ],
+                ans: 0 
+            }
+        ];
+
+        const lanePositions = [12.5, 37.5, 62.5, 87.5]; 
+        let currentLane = 1; 
+        let isGrabbing = false;
+        let currentQIndex = 0;
+        let currentOptionsData = [];
+
+        function initArcadeQuestion() {
+            if(currentQIndex >= questions.length) {
+                document.getElementById('p5-star').style.display = 'block';
+                showResultModal();
+                return;
+            }
+            
+            document.getElementById('qCount').innerText = currentQIndex + 1;
+            const qData = questions[currentQIndex];
+            document.getElementById('questionDisplay').innerText = qData.q;
+            
+            const belt = document.getElementById('belt');
+            belt.innerHTML = '';
+            currentOptionsData = [];
+            
+            let opts = [...qData.opts].sort(() => Math.random() - 0.5);
+            
+            const emojis = ['🧸','🐰','🐼','🦊','🐯','🐸','🐷','🐱'];
+            
+            opts.forEach((opt, index) => {
+                let toy = document.createElement('div');
+                toy.className = 'toy';
+                toy.style.left = lanePositions[index] + '%';
+                
+                let emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                toy.innerHTML = `<div class="toy-emoji">${emoji}</div><div class="toy-box">${opt.text}</div>`;
+                belt.appendChild(toy);
+                
+                currentOptionsData.push({ el: toy, pos: lanePositions[index], isCorrect: opt.isCorrect, reason: opt.reason, emoji: emoji });
+            });
+            
+            currentLane = 1;
+            updateClawVisual();
+        }
+
+        function moveArcadeClaw(dir) {
+            if(isGrabbing) return;
+            if(dir === 'left' && currentLane > 0) currentLane--;
+            if(dir === 'right' && currentLane < 3) currentLane++;
+            updateClawVisual();
+        }
+
+        function updateClawVisual() {
+            document.getElementById('clawGantry').style.left = lanePositions[currentLane] + '%';
+        }
+
+        function showArcadeFeedback(isCorrect, extraMsg = "") {
+            const fb = document.getElementById('gameFeedback');
+            fb.innerHTML = extraMsg;
+            fb.style.color = isCorrect ? '#059669' : '#e11d48';
+            fb.style.borderColor = isCorrect ? '#059669' : '#e11d48';
+            fb.style.display = 'block';
+            setTimeout(() => fb.style.display = 'none', 3000); // 延長顯示時間讓學生看清楚原因
+        }
+
+        function grabArcadeToy() {
+            if(isGrabbing) return;
+            isGrabbing = true;
+            playGrabSound();
+            
+            const head = document.getElementById('clawHead');
+            const string = document.getElementById('clawString');
+            const targetPos = lanePositions[currentLane];
+            
+            string.style.height = '215px';
+            head.style.top = '235px';
+            
+            setTimeout(() => {
+                let grabbedToy = null;
+                let grabbedData = null;
+                
+                currentOptionsData.forEach(item => {
+                    if(item.pos === targetPos) {
+                        grabbedToy = item.el;
+                        grabbedData = item;
+                    }
+                });
+                
+                if(grabbedToy) {
+                    grabbedToy.style.bottom = '225px';
+                    grabbedToy.style.left = '50%';
+                    head.appendChild(grabbedToy);
+                }
+                
+                string.style.height = '30px';
+                head.style.top = '30px';
+                
+                setTimeout(() => {
+                    if(grabbedToy) {
+                        if(grabbedData.isCorrect) {
+                            addScore(2);
+                            showArcadeFeedback(true, "✅ 答對了！+2分");
+                            playCorrectSound();
+                            
+                            // 加到收集箱
+                            let cToy = document.createElement('span');
+                            cToy.className = 'collected-toy';
+                            cToy.innerText = grabbedData.emoji;
+                            document.getElementById('collectionBox').appendChild(cToy);
+                            
+                            setTimeout(() => {
+                                head.innerHTML = '';
+                                currentQIndex++;
+                                isGrabbing = false;
+                                initArcadeQuestion();
+                            }, 1200);
+
+                        } else {
+                            addScore(-1);
+                            showArcadeFeedback(false, `❌ 答錯了！-1分<br><span style='font-size:1.1rem; color:#fef2f2; margin-top:5px; display:inline-block;'>💡 原因：${grabbedData.reason}</span>`);
+                            playWrongSound();
+                            
+                            setTimeout(() => {
+                                head.innerHTML = '';
+                                currentQIndex++;
+                                isGrabbing = false;
+                                initArcadeQuestion();
+                            }, 2500); // 答錯時給予更多時間看回饋
+                        }
+                        
+                    } else {
+                        isGrabbing = false;
+                    }
+                }, 600);
+            }, 600);
+        }
+
+        // --- End Game Results ---
+        function showResultModal() {
+            document.getElementById('finalScoreText').innerText = globalScore;
+            const passStatus = document.getElementById('passStatus');
+            if (globalScore >= 38) {
+                passStatus.innerText = "✨ 太厲害了！你已達到合格標準！";
+                passStatus.style.color = "#059669";
+                playCorrectSound(); // 過關音效
+                fireConfetti(); // 通關灑落彩帶
+            } else {
+                passStatus.innerText = "💪 差一點點！多溫習幾次一定能拿滿分！";
+                passStatus.style.color = "#dc2626";
+            }
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function copyScore() {
+            const textToCopy = `禮儀文書寫作特訓班 - 感謝信寫作特訓班\n學生：${studentName}\n我的得分：${globalScore} / 48 分`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("成績已複製到剪貼簿！快去分享給老師或同學吧！");
+            }).catch(err => {
+                alert("複製失敗，請手動截圖分享！");
+            });
+        }
+
+        // Initialize Game 
+        initArcadeQuestion();
+
+    </script>
+</body>
+</html>
