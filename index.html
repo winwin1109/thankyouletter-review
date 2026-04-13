@@ -454,7 +454,8 @@
 
     <div id="result-modal">
         <div class="result-box">
-            <h2 style="color: #db2777; font-size: 2rem; margin-top: 0;">🎉 測驗完成！</h2>
+            <h2 style="color: #db2777; font-size: 2rem; margin-top: 0;">🎉 「感謝信特訓班」測驗完成！</h2>
+            <p style="font-size: 1.2rem; font-weight: bold; color: #1e3a8a;">👨‍🎓 學生：<span id="finalStudentName"></span></p>
             <p style="font-size: 1.2rem;">你的最終得分是：</p>
             <div style="font-size: 3rem; font-weight: 900; color: #f59e0b; margin: 10px 0;"><span id="finalScoreText"></span> / 48</div>
             <p id="passStatus" style="font-weight: bold; font-size: 1.2rem;"></p>
@@ -1056,6 +1057,7 @@
 
         // --- End Game Results ---
         function showResultModal() {
+            document.getElementById('finalStudentName').innerText = studentName;
             document.getElementById('finalScoreText').innerText = globalScore;
             const passStatus = document.getElementById('passStatus');
             if (globalScore >= 38) {
